@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>JP Covilhã</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Juventude Popular Covilhã – #AcreditaCovilhã</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonte Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul-jp: #003399;
+      --amarelo-jp: #FFD500;
+      --branco: #FFFFFF;
+      --cinza: #333333;
+      --cinza-claro: #f5f5f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--cinza-claro);
+      color: var(--cinza);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--azul-jp);
+      color: var(--branco);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-left img {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .header-left h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header-left span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    nav a {
+      color: var(--branco);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    section {
+      background: var(--branco);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    section h2 {
+      color: var(--azul-jp);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: var(--azul-jp);
+      color: var(--branco);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0.5rem auto 1.5rem;
+      font-weight: 300;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--amarelo-jp);
+      color: var(--cinza);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--branco);
+      color: var(--branco);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 2rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .pillar {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .pillar h3 {
+      color: var(--azul-jp);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .highlight-box {
+      background: #e8edff;
+      border-left: 4px solid var(--azul-jp);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+    }
+
+    .highlight-box h3 {
+      margin-bottom: 0.5rem;
+      color: var(--azul-jp);
+      font-weight: 600;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0 2.5rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .carousel-item {
+      min-width: 280px;
+      max-width: 280px;
+      background: #fafafa;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+
+    .carousel-item h3 {
+      color: var(--azul-jp);
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+    }
+
+    .carousel-item span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #777;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--azul-jp);
+      color: var(--branco);
+      border: none;
+      padding: 0.4rem 0.8rem;
+      font-size: 1.4rem;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .carousel-btn.prev { left: 0; }
+    .carousel-btn.next { right: 0; }
+
+    .carousel-btn:hover {
+      background: var(--amarelo-jp);
+      color: var(--cinza);
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .activity {
+      background: #fafafa;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .activity h3 {
+      color: var(--azul-jp);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.7fr;
+      gap: 2rem;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 0.8rem;
+      font-family: inherit;
+    }
+
+    form textarea { min-height: 120px; }
+
+    .pdf-viewer {
+      width: 100%;
+      height: 600px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    footer {
+      background: var(--azul-jp);
+      color: var(--branco);
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    footer img {
+      max-height: 70px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    footer h3 {
+      color: var(--amarelo-jp);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      nav a {
+        margin: 0.2rem 0.8rem 0.2rem 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-2,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+      .carousel-container {
+        padding: 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .pdf-viewer {
+        height: 450px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="jp-covilha-logo.png" alt="JP Covilhã">
+    <div>
+      <h1>JUVENTUDE POPULAR COVILHÃ</h1>
+      <span>#AcreditaCovilhã</span>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#quem-somos">Quem Somos</a>
+    <a href="#equipa">Equipa</a>
+    <a href="#atividades">Atividades</a>
+    <a href="#historia">História</a>
+    <a href="#mocao">Moção</a>
+    <a href="#pilares">Pilares Ideológicos</a>
+    <a href="#contactos">Contactos</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Juventude Popular Covilhã</h1>
+    <p>#AcreditaCovilhã</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#equipa">Conhece a nossa equipa</a>
+      <a class="btn btn-secondary" href="#contactos">Fala connosco</a>
+    </div>
+  </section>
+
+  <section id="quem-somos">
+    <h2>Quem Somos</h2>
+    <div class="grid-2">
+      <div>
+        <p>A JP Covilhã é a estrutura concelhia da Juventude Popular, a juventude partidária do CDS-PP. Acreditamos numa política de proximidade, feita por quem vive e cresce na nossa região.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Proximidade</h3>
+            <p>Estamos presentes no terreno, em contacto direto com os jovens da Covilhã e da Cova da Beira, ouvindo as suas preocupações e transformando-as em propostas concretas.</p>
+          </div>
+          <div class="pillar">
+            <h3>Coesão territorial</h3>
+            <p>Defendemos uma Covilhã mais equilibrada, com investimento justo, serviços públicos de qualidade e oportunidades que fixem jovens no interior.
+</p>
+          </div>
+          <div class="pillar">
+            <h3>Responsabilidade</h3>
+            <p>Defendemos a gestão rigorosa dos recursos públicos e o respeito pelas gerações futuras, pilares centrais da matriz democrata-cristã.
+</p>
+          </div>
+          <div class="pillar">
+            <h3>Ação concelhia</h3>
+            <p>Promovemos iniciativas, debates, projetos e eventos que aproximam os jovens da vida cívica e política.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Valor do Passado, Visão do Futuro</h3>
+        <p>A Covilhã cresceu da lã, da água e do trabalho da sua gente. Entre a tradição industrial, a força das freguesias e a vitalidade académica, a cidade continua a precisar de jovens com visão, responsabilidade e compromisso.
+É nesta ligação entre identidade local e ação política que a Juventude Popular Covilhã encontra a sua missão, servir a comunidade, defender o interior e construir futuro.
+</p>
+        <p>É essa ligação entre identidade local e ação política que move a JP Covilhã.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipa">
+    <h2>Equipa</h2>
+    <p>A equipa da JP Covilhã é composta por jovens comprometidos com o concelho da Covilhã, da direção à mesa do plenário.</p>
+
+    <div class="carousel-container">
+      <button class="carousel-btn prev">‹</button>
+
+      <div class="carousel-track">
+
+        <div class="carousel-item"><h3>Martim Duarte Felizol</h3><span>Presidente</span></div>
+
+        <div class="carousel-item"><h3>Tiago Gomes</h3><span>Vice-presidente</span></div>
+        <div class="carousel-item"><h3>Leonor Amorim</h3><span>Vice-presidente</span></div>
+        <div class="carousel-item"><h3>Cláudia Simões</h3><span>Vice-presidente</span></div>
+
+        <div class="carousel-item"><h3>Leonardo Russo</h3><span>Secretário</span></div>
+
+        <div class="carousel-item"><h3>Margarida Carrilho</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>Margarida Andrade</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>José Ricardo</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>Carolina Pombo</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>Iara Reis</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>Júlia Rocha</h3><span>Vogal</span></div>
+        <div class="carousel-item"><h3>Rita de Matos</h3><span>Vogal</span></div>
+
+        <div class="carousel-item"><h3>Daniel Silva</h3><span>Presidente da Mesa</span></div>
+        <div class="carousel-item"><h3>Tomás Fonseca</h3><span>Vice-presidente da Mesa</span></div>
+        <div class="carousel-item"><h3>Beatriz Boa</h3><span>Vogal da Mesa</span></div>
+
+      </div>
+
+      <button class="carousel-btn next">›</button>
+    </div>
+  </section>
+
+  <section id="atividades">
+    <h2>Atividades</h2>
+    <p>Iniciativas que ligam a juventude à vida política, social e comunitária da Covilhã.</p>
+
+    <div class="activities-grid">
+      <div class="activity"><h3>Covilhã em Movimento</h3><p>Um projeto que surgiu da necessidade de falarmos com os concelhos, não só de 4 em 4 anos, mas frequentemente, para percebermos o que faz falta no concelho mas, acima de tudo em cada freguesia que vamos visitando.</p></div>
+      <div class="activity"><h3>Círculo Covilhã</h3><p>Um projeto de tertúlias políticas criado para ouvir, refletir e debater. Achamos que a política é formação contínua e ouvir figuras importantes na vida política sobre os assuntos quentes da ordem do dia é a melhor maneira de formar.</p></div>
+      <div class="activity"><h3>Sunset Azul</h3><p>Um projeto desenvolvido a pensar nesta geração e na sua faixa etária. Porque a política pode aliar a boa disposição à formação.</p></div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2>História</h2>
+
+    <p>A Juventude Centrista — mais tarde Juventude Popular — nasceu em 1974 como a estrutura juvenil do CDS, assumindo desde o início uma autonomia funcional própria.</p>
+
+    <p>No seu 1.º Congresso Nacional, realizado em Bragança entre 12 e 14 de março de 1976, afirmava-se que <em>“a primeira geração de jovens centristas tem a consciência de que poderá usar do direito de defesa, enquanto Portugal não viver em Democracia”</em>.</p>
+
+    <p>Esse “direito de defesa” não era apenas simbólico. No primeiro Comício da Juventude Centrista, realizado a 4 de novembro de 1974 no Teatro São Luiz, militantes enfrentaram o cerco de grupos radicais que, pouco depois, viriam a assaltar a Sede Nacional do CDS.</p>
+
+    <p>Com a consolidação da democracia, a organização ganhou protagonismo no movimento estudantil, vencendo várias eleições e apresentando a primeira proposta global de política de juventude em Portugal.</p>
+
+    <p>A 28 de março de 1998, a Juventude Centrista adotou oficialmente o nome <strong>Juventude Popular</strong>.</p>
+  </section>
+
+  <section id="mocao">
+    <h2>Moção</h2>
+    <p>Podes ler aqui a Moção “#Acredita Covilhã” na íntegra, através do visualizador integrado.</    <div class="pdf-viewer">
+      <iframe 
+        src="https://drive.google.com/file/d/1G1y6K2Br7jXooU9-BtkhJrYk9lZNQGgl/preview" 
+        width="100%" 
+        height="100%" 
+        allow="autoplay">
+      </iframe>
+    </div>
+  </section>
+
+  <section id="pilares">
+    <h2>Pilares Ideológicos</h2>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Liberalismo</h3>
+        <p>
+          Doutrina que valoriza a liberdade individual, a responsabilidade pessoal e a limitação do poder do Estado. 
+          Defende a propriedade privada, a iniciativa económica e um quadro de regras que permita ao mercado funcionar com abertura e concorrência.
+        </p>
+      </div>
+
+      <div class="pillar">
+        <h3>Democracia Cristã</h3>
+        <p>
+          Corrente política inspirada na doutrina social cristã, colocando a pessoa humana no centro da vida pública. 
+          Defende a intervenção do Estado na proteção dos mais frágeis, a promoção da justiça social e a articulação entre iniciativa privada, comunidade e bem comum.
+        </p>
+      </div>
+
+      <div class="pillar">
+        <h3>Conservadorismo</h3>
+        <p>
+          Visão que valoriza a continuidade histórica, as instituições e as tradições que estruturam a sociedade. 
+          Defende a importância da família, da pátria, da propriedade e da religião, encarando a mudança como algo que deve ser gradual, responsável e enraizado na experiência.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contactos">
+    <h2>Contactos</h2>
+    <div class="contacts-grid">
+      <div>
+        <p>Partilha connosco as tuas ideias, propostas ou vontade de te juntares à JP Covilhã. Estamos aqui para te ouvir.</p>
+        <p><strong>Email:</strong> covilha@juventudepopular.pt</p>
+        <p><strong>Sede concelhia:</strong> Rua da Amoreira 37, 6200-778 Tortosendo, Covilhã</p>
+      </div>
+
+      <div>
+        <form>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="O teu nome">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="O teu email">
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Escreve aqui a tua mensagem"></textarea>
+
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3>JP Covilhã</h3>
+      <p>Assumimos o compromisso de servir a Covilhã com responsabilidade, integridade e espírito público, honrando os valores que orientam a Juventude Popular e o CDS‑PP.</p>
+    </div>
+
+    <div>
+      <h3>Ligações úteis</h3>
+      <p><a href="https://juventudepopular.pt" target="_blank" rel="noopener">Juventude Popular</a></p>
+      <p><a href="https://cds.pt" target="_blank" rel="noopener">CDS‑PP</a></p>
+    </div>
+
+    <div>
+      <img src="jp-covilha-logo.png" alt="JP Covilhã">
+    </div>
+  </div>
+</footer>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  const items = Array.from(track.children);
+  const nextBtn = document.querySelector('.carousel-btn.next');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+
+  let index = 0;
+
+  function updateCarousel() {
+    const itemWidth = items[0].getBoundingClientRect().width + 16;
+    track.style.transform = `translateX(-${index * itemWidth}px)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    index = (index + 1) % items.length;
+    updateCarousel();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    index = (index - 1 + items.length) % items.length;
+    updateCarousel();
+  });
+
+  setInterval(() => {
+    index = (index + 1) % items.length;
+    updateCarousel();
+  }, 3500);
+</script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
